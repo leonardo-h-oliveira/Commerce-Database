@@ -50,3 +50,13 @@ ORDER BY pedido_id;
 
 The query returns one row per order. A fresh database returns zero rows until
 orders are added.
+
+## Verify order totals
+
+In a fresh PostgreSQL database, run these files in order:
+
+1. `schema.sql` creates the tables and the order summary view.
+2. `sample_data.sql` inserts two fictional orders.
+3. `verify_order_totals.sql` checks that their totals are 0.00 and 34.00, and that changing a catalog price does not affect the existing order.
+
+In pgAdmin, open the SQL files in the Query Tool for the same database. Look for the success notices in the Messages tab. The price change is rolled back at the end of the test.
